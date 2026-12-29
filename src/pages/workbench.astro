@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import WorkbenchGuide from '../components/WorkbenchGuide.astro';
+import { workbenchEditions } from '../lib/editions';
 import { site, workbench as w, workbenchNz as nz, workbenchUk as uk, workbenchCa as ca } from '../data/site';
 import { releases } from '../data/releases';
 const shown = releases.filter((r) => r.published);
@@ -10,22 +11,8 @@ const winBase = `https://github.com/${w.repo}/releases/download/v${w.winVersion}
 const winBehind = w.winVersion !== w.version;
 const nzBase = `https://github.com/${nz.repo}/releases/download/v${nz.version}`;
 const ukBase = `https://github.com/${uk.repo}/releases/download/v${uk.version}`;
-const caBase = `https://github.com/${ca.repo}/releases/download/v${ca.version}`;
-// For the floating helper (Dr Spark): every live edition's installers, from the same data as the cards.
-const guideEditions = [
-  { key: 'au', label: 'Australia', page: '#au', signedWin: w.signedWin,
-    macArm: `${base}/${w.macArm}`, macIntel: `${base}/${w.macX64}`, win: w.windows ? `${winBase}/${w.windows}` : '',
-    linux: w.linux ? `${base}/${w.linux}` : '', deb: `${base}/${w.linuxDeb}`, rpm: `${base}/${w.linuxRpm}` },
-  ...(nz.live ? [{ key: 'nz', label: 'New Zealand', page: '#nz', signedWin: nz.signedWin,
-    macArm: `${nzBase}/${nz.macArm}`, macIntel: `${nzBase}/${nz.macX64}`, win: `${nzBase}/${nz.windows}`,
-    linux: `${nzBase}/${nz.linuxAppImage}`, deb: `${nzBase}/${nz.linuxDeb}`, rpm: `${nzBase}/${nz.linuxRpm}` }] : []),
-  ...(uk.live ? [{ key: 'uk', label: 'UK', page: '#uk', signedWin: uk.signedWin,
-    macArm: `${ukBase}/${uk.macArm}`, macIntel: `${ukBase}/${uk.macX64}`, win: `${ukBase}/${uk.windows}`,
-    linux: `${ukBase}/${uk.linuxAppImage}`, deb: `${ukBase}/${uk.linuxDeb}`, rpm: `${ukBase}/${uk.linuxRpm}` }] : []),
-  ...(ca.live ? [{ key: 'ca', label: 'Canada', page: '/workbench-canada/', signedWin: ca.signedWin,
-    macArm: `${caBase}/${ca.macArm}`, macIntel: `${caBase}/${ca.macX64}`, win: `${caBase}/${ca.windows}`,
-    linux: `${caBase}/${ca.linuxAppImage}`, deb: `${caBase}/${ca.linuxDeb}`, rpm: `${caBase}/${ca.linuxRpm}` }] : []),
-];
+// For the floating helper (Dr Spark): every live edition's installers (src/lib/editions.ts).
+const guideEditions = workbenchEditions();
 ---
 <Base title="RnD Tax Workbench — download"
       description={uk.live
